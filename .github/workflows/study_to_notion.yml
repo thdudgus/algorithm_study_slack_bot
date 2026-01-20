@@ -1,0 +1,33 @@
+name: Study Score to Notion
+
+on:
+  # 1. 수동 실행 버튼 (내가 원할 때 누르기)
+  workflow_dispatch:
+  
+  # 2. (선택사항) 매주 월요일 아침 9시에 자동 실행하려면 아래 주석(#)을 푸세요
+  # schedule:
+  #   - cron: '0 0 * * 1'
+
+jobs:
+  update-notion:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Score Script
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}             
+          NOTION_KEY: ${{ secrets.NOTION_KEY }}         
+          NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }} 
+        run: python bot.py  
