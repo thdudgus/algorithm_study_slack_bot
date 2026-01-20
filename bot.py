@@ -55,15 +55,16 @@ def calculate_scores():
             for commit in commits:
                 msg = commit.commit.message
                 
-                # [수정] 논리 연산자 문법 수정 (in msg를 각각 붙여야 함)
                 if "Gold" in msg or "level 3" in msg:
                     score += 5
+                    p_count += 1
                 elif "Silver" in msg or "level 2" in msg:
                     score += 3
+                    p_count += 1
                 elif "Bronze" in msg or "level 1" in msg:
                     score += 2
+                    p_count += 1
                 
-                p_count += 1
                 
             status = "Pass ✅" if score >= 9 else "Fail ❌"
             report_text += f"{name}: {score}점 ({status}) / 총 {p_count}문제\n"
