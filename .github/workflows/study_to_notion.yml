@@ -31,4 +31,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           NOTION_KEY: ${{ secrets.NOTION_KEY }}
           NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
-        run: python main.py
+        run: python bot.py
