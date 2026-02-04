@@ -1,12 +1,12 @@
 name: Study Score to Notion
 
 on:
-  # 1. 자동 실행: 매주 목요일 오후 5시 (KST)
-  # (GitHub는 UTC 기준이므로 17시 - 9시간 = 08시로 설정)
+  # 1. 자동 실행: 매주 목요일 오후 4시 50분(KST)
+  # (GitHub는 UTC 기준이므로 16시 - 9시간 = 07시로 설정)
   schedule:
-    - cron: '0 8 * * 4'
+    - cron: '50 7 * * 4'
 
-  # 2. 수동 실행: 내가 원할 때 버튼 누르기 (이것도 남겨두는 게 좋습니다)
+  # 2. 수동 실행
   workflow_dispatch:
 
 jobs:
