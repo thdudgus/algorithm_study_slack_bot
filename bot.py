@@ -22,7 +22,7 @@ def calculate_scores():
         days_diff = 7
 
     last_thursday = now_kst - timedelta(days=days_diff)
-    start_date_kst = last_thursday.replace(hour=17, minute=0, second=0, microsecond=0)
+    start_date_kst = last_thursday.replace(hour=16, minute=50, second=0, microsecond=0) # 4시 50분으로 변경
     
     print(f"🕒 집계 기준: {start_date_kst.strftime('%Y-%m-%d %H:%M')} (KST) ~ 현재")
     
